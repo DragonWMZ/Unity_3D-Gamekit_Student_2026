@@ -419,22 +419,28 @@ namespace Gamekit3D
             if (m_IsGrounded && !m_PreviouslyGrounded)
             {
                 // Landing Sound
+                Debug.Log("landing");
 
             }
 
             if (!m_IsGrounded && m_PreviouslyGrounded && m_VerticalSpeed > 0f)
             {
                 // Jump?
+                Debug.Log("Hup!");
 
             }
 
             if (m_CurrentStateInfo.shortNameHash == m_HashHurt && m_PreviousCurrentStateInfo.shortNameHash != m_HashHurt)
             {
+                // damage?
+                Debug.Log("Owie!");
 
             }
 
             if (m_CurrentStateInfo.shortNameHash == m_HashEllenDeath && m_PreviousCurrentStateInfo.shortNameHash != m_HashEllenDeath)
             {
+                // ellen phacking died?
+                Debug.Log("OoOo am ghost now");
 
             }
 
@@ -538,6 +544,21 @@ namespace Gamekit3D
         {
             meleeWeapon.EndAttack();
             m_InAttack = false;
+        }
+
+        public void FootstepAudioPlay()
+        {
+            RaycastHit hit;
+            if (Physics.Raycast(footstepSource.transform.position, Vector3.down, out hit, 1f))
+            {
+                ellenAudio.FootstepAudioPlay(hit.collider.tag, footstepSource);
+                // Debug.Log("ooo big steppy: " + hit.collider.tag);
+            }
+            else
+            {
+                Debug.Log("no steppy :(");
+                
+            }
         }
 
         // This is called by Checkpoints to make sure Ellen respawns correctly.

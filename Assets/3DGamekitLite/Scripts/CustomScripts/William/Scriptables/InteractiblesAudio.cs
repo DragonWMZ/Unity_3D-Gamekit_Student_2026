@@ -31,4 +31,11 @@ public class InteractiblesAudio : ScriptableObject
         // references obj transform pos 
         RuntimeManager.PlayOneShot(switchAudio, objectTransform.position);
     }
+
+    public void DoorOpen(EventInstance eventInstance, GameObject obj)
+    {
+        eventInstance = RuntimeManager.CreateInstance(doorAudio);
+        RuntimeManager.AttachInstanceToGameObject(eventInstance, obj, obj.GetComponent<Rigidbody>());
+        eventInstance.start();
+    }
 }

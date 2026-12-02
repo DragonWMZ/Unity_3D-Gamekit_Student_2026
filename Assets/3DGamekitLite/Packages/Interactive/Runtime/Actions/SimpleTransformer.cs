@@ -1,9 +1,11 @@
 using UnityEngine;
-
+using FMOD.Studio;
+using FMODUnity;
 namespace Gamekit3D.GameCommands
 {
     public abstract class SimpleTransformer : GameCommandHandler
     {
+       
         public enum LoopType
         {
             Once,
@@ -27,7 +29,13 @@ namespace Gamekit3D.GameCommands
         float direction = 1f;
 
         protected Platform m_Platform;
-        
+        private EventInstance eventInstance;
+        [SerializeField] private InteractiblesAudio interactiblesAudio;
+
+        private void Update()
+        {
+            
+        }
 
         protected override void Awake()
         {
@@ -36,10 +44,12 @@ namespace Gamekit3D.GameCommands
             m_Platform = GetComponentInChildren<Platform>();
         }
 
+        // door opens here
         public override void PerformInteraction()
         {
             activate = true;
             if (OnStartCommand != null) OnStartCommand.Send();
+            Debug.Log("open?");
         }
 
         public void FixedUpdate()
@@ -84,8 +94,10 @@ namespace Gamekit3D.GameCommands
             if (position >= 1)
             {
                 enabled = false;
+                // door closes
                 if (OnStopCommand != null) OnStopCommand.Send();
                 direction *= -1;
+                Debug.Log("closed");
             }
         }
     }

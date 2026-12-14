@@ -12,6 +12,8 @@ public class AmbienceManager : MonoBehaviour
 {
     public static AmbienceManager Instance { get; private set; }
     public AmbienceType currentAmbience = AmbienceType.Outside;
+    [SerializeField] private StudioEventEmitter insideEmitter, outsideEmitter;
+    private StudioEventEmitter currentEmitter;
 
     private void Awake()
     {
@@ -38,9 +40,24 @@ public class AmbienceManager : MonoBehaviour
         
     }
 
+    public void GetEmitter(AmbienceType ambType)
+    {
+        switch (ambType)
+        {
+            case AmbienceType.None:
+                break;
+            case AmbienceType.Inside:
+                currentEmitter = insideEmitter;
+                break;
+            case AmbienceType.Outside:
+                currentEmitter = outsideEmitter;
+                break;
+        }
+    }
+
     public void PlayAmbience(AmbienceType ambType)
     {
-        currentAmbience = ambType;
-        Debug.Log("current ambience:" + currentAmbience);
+        GetEmitter(ambType);
+        currentEmitter.Play();
     }
 }

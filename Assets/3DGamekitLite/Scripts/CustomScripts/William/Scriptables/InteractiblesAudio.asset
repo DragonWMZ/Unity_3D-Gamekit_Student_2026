@@ -35,11 +35,11 @@ MonoBehaviour:
     Path: event:/INT/INT_Switch
   doorAudio:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 877274683
+      Data2: 1124898725
+      Data3: -593950331
+      Data4: -1702270157
+    Path: event:/INT/INT_Door_Open
   pressurePadAudio:
     Guid:
       Data1: 921463383

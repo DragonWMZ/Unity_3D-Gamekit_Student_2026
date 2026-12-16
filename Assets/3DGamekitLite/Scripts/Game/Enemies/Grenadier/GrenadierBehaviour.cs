@@ -48,6 +48,7 @@ namespace Gamekit3D
         public bool shieldUp { get { return shield.activeSelf; } }
 
         public PlayerController target { get { return m_Target; } }
+        public EnemyAudio enemyAudio;
         public Damageable damageable { get { return m_Damageable; } }
 
         [Header("Audio")]
@@ -119,6 +120,7 @@ namespace Gamekit3D
         public void StartAttack()
         {
             fistWeapon.BeginAttack(true);
+            enemyAudio.MeleeAudioPlay(punchSource);
         }
 
         public void EndAttack()

@@ -548,9 +548,11 @@ namespace Gamekit3D
 
         public void FootstepAudioPlay()
         {
+           // Checks surface with a ray
             RaycastHit hit;
             if (Physics.Raycast(footstepSource.transform.position, Vector3.down, out hit, 1f))
             {
+                // plays footstep for appropriate surface depending on what the ray hits
                 ellenAudio.FootstepAudioPlay(hit.collider.tag, footstepSource);
                 // Debug.Log("ooo big steppy: " + hit.collider.tag);
             }

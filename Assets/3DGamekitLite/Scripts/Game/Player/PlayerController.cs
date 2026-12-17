@@ -26,6 +26,7 @@ namespace Gamekit3D
         public MeleeWeapon meleeWeapon;                  // Reference used to (de)activate the staff when attacking. 
         public GameObject footstepSource;                // Reference to GameObjects which can be used to play audio from, needs to be assigned in the Inspector
         public GameObject voiceSource;
+        public GameObject ellen;
         public EllenAudio ellenAudio;
 
 
@@ -419,6 +420,7 @@ namespace Gamekit3D
             if (m_IsGrounded && !m_PreviouslyGrounded)
             {
                 // Landing Sound
+                ellenAudio.LandAudioPlay(footstepSource);
                 Debug.Log("landing");
 
             }
@@ -426,6 +428,7 @@ namespace Gamekit3D
             if (!m_IsGrounded && m_PreviouslyGrounded && m_VerticalSpeed > 0f)
             {
                 // Jump?
+                ellenAudio.JumpAudioPlay(footstepSource);
                 Debug.Log("Hup!");
 
             }
@@ -433,6 +436,7 @@ namespace Gamekit3D
             if (m_CurrentStateInfo.shortNameHash == m_HashHurt && m_PreviousCurrentStateInfo.shortNameHash != m_HashHurt)
             {
                 // damage?
+                ellenAudio.DamageAudioPlay(gameObject);
                 Debug.Log("Owie!");
 
             }

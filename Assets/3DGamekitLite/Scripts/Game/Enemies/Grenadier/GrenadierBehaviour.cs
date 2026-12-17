@@ -164,6 +164,7 @@ namespace Gamekit3D
 
         public void PlayStep()
         {
+            //call robot footstep
 
         }
 

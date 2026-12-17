@@ -25,6 +25,7 @@ namespace Gamekit3D
 
         public GameObject explosionObject;
         public GameObject bounceObject;
+        public EnemyAudio enemyAudio;
 
         protected float m_SinceFired;
 
@@ -81,6 +82,7 @@ namespace Gamekit3D
             if (explosionTimer > 0 && m_SinceFired > explosionTimer)
             {
                 Explosion();
+                enemyAudio.GrenadeExplodeAudioPlay(gameObject);
             }
         }
 

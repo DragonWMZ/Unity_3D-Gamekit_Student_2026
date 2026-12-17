@@ -44,4 +44,28 @@ public class EllenAudio : MonoBehaviour
         eventInstance.start();
         eventInstance.release();
     }
+
+    public void JumpAudioPlay(GameObject footstepObj)
+    {
+        EventInstance eventInstance = RuntimeManager.CreateInstance(ellenAudioReferences.jumpEvent);
+        RuntimeManager.AttachInstanceToGameObject(eventInstance, footstepObj);
+        eventInstance.start();
+        eventInstance.release();
+    }
+
+    public void DamageAudioPlay(GameObject voiceObj)
+    {
+        EventInstance eventInstance = RuntimeManager.CreateInstance(ellenAudioReferences.damageEvent);
+        RuntimeManager.AttachInstanceToGameObject(eventInstance, voiceObj);
+        eventInstance.start();
+        eventInstance.release();
+    }
+
+    public void LandAudioPlay(GameObject footstepObj)
+    {
+        EventInstance eventInstance = RuntimeManager.CreateInstance(ellenAudioReferences.landEvent);
+        RuntimeManager.AttachInstanceToGameObject(eventInstance, footstepObj);
+        eventInstance.start();
+        eventInstance.release();
+    }
 }

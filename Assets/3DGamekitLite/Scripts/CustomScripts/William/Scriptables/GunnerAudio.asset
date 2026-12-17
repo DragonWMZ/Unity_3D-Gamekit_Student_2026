@@ -35,11 +35,11 @@ MonoBehaviour:
     Path: 
   meleeAttackEvent:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 966023873
+      Data2: 1263787253
+      Data3: 1401192082
+      Data4: -467531721
+    Path: event:/SFX/Enemies/Gunner/SFX_Gunner_Melee
   damageEvent:
     Guid:
       Data1: 0

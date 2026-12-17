@@ -40,6 +40,13 @@ MonoBehaviour:
       Data3: 1401192082
       Data4: -467531721
     Path: event:/SFX/Enemies/Gunner/SFX_Gunner_Melee
+  rangedAttackEvent:
+    Guid:
+      Data1: 518142078
+      Data2: 1199152672
+      Data3: -1715907139
+      Data4: -1779241720
+    Path: event:/SFX/Enemies/Gunner/SFX_GrenadeExplode
   damageEvent:
     Guid:
       Data1: 0
